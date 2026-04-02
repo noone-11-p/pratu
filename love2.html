@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gallery</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(to right, #fbc2eb, #fda085);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Gallery box */
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  width: 350px;
+  text-align: center;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.grid img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.grid img:hover {
+  transform: scale(1.1);
+}
+
+/* Popup (hidden first) */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Big image */
+.popup img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 15px;
+}
+
+/* Button */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>💖MY Forever💖</h2>
+<h3>📷MY Gallery is all yours📷</h3>
+<p>This is only 5% 0f it</p>
+  <div class="grid">
+    <img src="image/A.jpg" onclick="openImg(this.src)">
+    <img src="image/B.jpg" onclick="openImg(this.src)">
+    <img src="image/D.jpg" onclick="openImg(this.src)">
+    <img src="image/H.jpg" onclick="openImg(this.src)">
+    <img src="image/F.jpg" onclick="openImg(this.src)">
+    <img src="image/E.jpg" onclick="openImg(this.src)">
+    <img src="image/IMG_20250820_230146_860 (1) (1).jpg" onclick="openImg(this.src)">
+    <img src="image/G.jpg" onclick="openImg(this.src)">
+    <img src="image/IMG_20250824_123830_956 (1).jpg" onclick="openImg(this.src)">
+    <img src="image/C.jpg" onclick="openImg(this.src)">
+    <img src="image/I.jpg" onclick="openImg(this.src)"> 
+    <img src="image/J.jpg" onclick="openImg(this.src)">
+    <button onclick="goNext()">click here</button>
+  </div>
+ 
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <span class="close" onclick="closeImg()">×</span>
+  <img id="popupImg">
+</div>
+
+<script>
+// open image
+function openImg(src) {
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("popupImg").src = src;
+}
+
+// close image
+function closeImg() {
+  document.getElementById("popup").style.display = "none";
+}
+
+function goNext() {
+      window.location.href = "msg.html";
+    }
+</script>
+
+</body>
+</html>

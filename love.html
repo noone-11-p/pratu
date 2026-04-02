@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Page</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #f72727, hsl(0, 90%, 59%));
+  font-family: Arial;
+  overflow: hidden;
+}
+
+/* BOX same */
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Button */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #fc2d53;
+  color: white;
+  cursor: pointer;
+}
+/* HEART */
+.heart {
+  position: absolute;
+  top: -10px;
+  color: red;
+  font-size: 22px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>❤️kanxii🍂(pratuu❤️)</h2>
+  <p>"You are the light that brightens my darkest days; without you, I feel lost and incomplete. Every second I share with you is a treasure, and every memory we create becomes a part of my soul. You are my love, my anchor, and the reason my heart beats with hope every day.You are the one who fills my life with endless beauty; every glance, every smile you give me, is a blessing I never take for granted. In your eyes, I see my future, and in your presence, I find peace. You are my dream, my inspiration, and the greatest love I have ever known.From the day I first saw you, my life changed completely. You are my life, my one true love, and with every moment I see you, I know I have everything I need. You are my forever."</p>
+ <p>Thanks for giving your imp time to me❤️</p> <button onclick="goNext()">Next</button>
+</div>
+
+<script>
+// ❤️ ONE BY ONE SLOW HEARTS
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  // slow fall
+  heart.style.animationDuration = "6s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+// 👇 MAIN CONTROL
+setInterval(createHeart, 400); 
+
+function goNext() {
+  window.location.href = "love2.html";
+}
+</script>
+
+</body>
+</html>
